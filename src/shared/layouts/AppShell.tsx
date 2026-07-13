@@ -42,8 +42,9 @@ export function AppShell({ userEmail, children }: AppShellProps) {
           </div>
         </header>
 
-        {/* Contenedor de scroll: el PageHeader queda sticky en su tope */}
-        <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8">
+        {/* Columna de la vista: header y footer pegados a los extremos,
+            el contenido scrollea en el medio */}
+        <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
           {children}
         </main>
       </div>

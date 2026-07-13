@@ -27,10 +27,8 @@ export function TablePagination({
   basePath,
   searchParams = {},
 }: TablePaginationProps) {
-  if (total === 0) return null
-
   return (
-    <div className="flex items-center justify-between pt-4">
+    <div className="flex items-center justify-between">
       <p className="text-sm text-muted-foreground">
         {total} {total === 1 ? 'registro' : 'registros'} · Página {page} de{' '}
         {totalPages}

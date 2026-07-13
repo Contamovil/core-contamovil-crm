@@ -13,15 +13,15 @@ export default async function DashboardPage() {
   const metrics = await getDashboardMetrics()
 
   return (
-    <>
+    <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader>
         <PageHeader.Content>
           <PageHeader.Title>Dashboard</PageHeader.Title>
         </PageHeader.Content>
       </PageHeader>
 
-      <div className="flex flex-col gap-6">
-        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4 md:p-6">
+        <div className="grid shrink-0 grid-cols-2 gap-4 xl:grid-cols-4">
           <StatCard
             icon={Building2}
             label="Total de tenants"
@@ -48,6 +48,6 @@ export default async function DashboardPage() {
 
         <RecentClientsCard clients={metrics.recentClients} />
       </div>
-    </>
+    </div>
   )
 }

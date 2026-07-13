@@ -5,6 +5,7 @@ import { CreateClientDialog } from '@/domains/clients/components/CreateClientDia
 import { getClients } from '@/domains/clients/queries'
 import { getTenantOptions } from '@/domains/tenants/queries'
 import { EmptyState } from '@/shared/components/EmptyState'
+import { PageFooter } from '@/shared/components/PageFooter'
 import { PageHeader } from '@/shared/components/PageHeader'
 import { TablePagination } from '@/shared/components/TablePagination'
 import { Button } from '@/shared/ui/button'
@@ -36,7 +37,7 @@ export default async function ClientsPage({ searchParams }: ClientsPageProps) {
   if (tenantId) activeFilters.tenant = tenantId
 
   return (
-    <>
+    <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader>
         <PageHeader.Content>
           <PageHeader.Title>Clientes</PageHeader.Title>
@@ -46,64 +47,69 @@ export default async function ClientsPage({ searchParams }: ClientsPageProps) {
         </PageHeader.Content>
       </PageHeader>
 
-      <Card>
-        <CardContent className="pt-5">
-          <form
-            method="get"
-            className="mb-4 flex max-w-2xl flex-col gap-2 sm:flex-row"
-          >
-            <Input
-              name="q"
-              defaultValue={q}
-              placeholder="Buscar por nombre, teléfono o documento..."
-              aria-label="Buscar clientes"
-            />
-            <NativeSelect
-              name="tenant"
-              defaultValue={tenantId}
-              aria-label="Filtrar por tenant"
-              className="sm:w-[200px]"
+      <div className="min-h-0 flex-1 overflow-hidden p-4 md:p-6">
+        <Card className="flex h-full flex-col overflow-hidden">
+          <CardContent className="flex min-h-0 flex-1 flex-col pt-5">
+            <form
+              method="get"
+              className="mb-4 flex max-w-2xl shrink-0 flex-col gap-2 sm:flex-row"
             >
-              <option value="">Todos los tenants</option>
-              {tenants.map((tenant) => (
-                <option key={tenant.id} value={tenant.id}>
-                  {tenant.name}
-                </option>
-              ))}
-            </NativeSelect>
-            <Button type="submit" variant="outline">
-              <Search /> Buscar
-            </Button>
-          </form>
+              <Input
+                name="q"
+                defaultValue={q}
+                placeholder="Buscar por nombre, teléfono o documento..."
+                aria-label="Buscar clientes"
+              />
+              <NativeSelect
+                name="tenant"
+                defaultValue={tenantId}
+                aria-label="Filtrar por tenant"
+                className="sm:w-[200px]"
+              >
+                <option value="">Todos los tenants</option>
+                {tenants.map((tenant) => (
+                  <option key={tenant.id} value={tenant.id}>
+                    {tenant.name}
+                  </option>
+                ))}
+              </NativeSelect>
+              <Button type="submit" variant="outline">
+                <Search /> Buscar
+              </Button>
+            </form>
 
-          <div className="h-[460px]">
-            {clients.length === 0 ? (
-              <div className="flex h-full items-center justify-center">
-                <EmptyState
-                  icon={Users}
-                  title={
-                    q || tenantId ? 'Sin resultados' : 'Aún no hay clientes'
-                  }
-                  description={
-                    q || tenantId
-                      ? 'Prueba con otros filtros de búsqueda'
-                      : 'Registra el primero con el botón "Nuevo cliente"'
-                  }
-                />
-              </div>
-            ) : (
-              <ClientsTable clients={clients} tenants={tenants} />
-            )}
-          </div>
-          <TablePagination
-            page={page}
-            totalPages={totalPages}
-            total={total}
-            basePath="/clients"
-            searchParams={activeFilters}
-          />
-        </CardContent>
-      </Card>
-    </>
+            <div className="min-h-0 flex-1">
+              {clients.length === 0 ? (
+                <div className="flex h-full items-center justify-center">
+                  <EmptyState
+                    icon={Users}
+                    title={
+                      q || tenantId ? 'Sin resultados' : 'Aún no hay clientes'
+                    }
+                    description={
+                      q || tenantId
+                        ? 'Prueba con otros filtros de búsqueda'
+                        : 'Registra el primero con el botón "Nuevo cliente"'
+                    }
+                  />
+                </div>
+              ) : (
+                <ClientsTable clients={clients} tenants={tenants} />
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <PageFooter>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          basePath="/clients"
+          searchParams={activeFilters}
+        />
+      </PageFooter>
+    </div>
   )
 }
