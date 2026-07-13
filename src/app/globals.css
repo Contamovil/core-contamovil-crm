@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Contamóvil Strict Brand Palette (Light) ── */
+    --background: #f5f4ff;
+    --foreground: #1a1830;
+
+    --card: #ffffff;
+    --card-foreground: #1a1830;
+
+    --popover: #ffffff;
+    --popover-foreground: #1a1830;
+
+    --primary: #5b4eda;
+    --primary-foreground: #ffffff;
+    --primary-hover: #4a3ec9;
+    --primary-light: #7c6ef5;
+
+    --secondary: #ffffff;
+    --secondary-foreground: #1a1830;
+
+    --muted: #f5f4ff;
+    --muted-foreground: #6b63a8;
+
+    --accent: rgba(91, 78, 218, 0.05);
+    --accent-foreground: #5b4eda;
+
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+
+    --success: #10b981;
+    --success-foreground: #ffffff;
+
+    --border: rgba(91, 78, 218, 0.15);
+    --input: rgba(91, 78, 218, 0.2);
+    --ring: rgba(91, 78, 218, 0.15);
+
+    --radius: 16px;
+
+    --sidebar-background: #f5f4ff;
+    --sidebar-foreground: #1a1830;
+    --sidebar-primary: #5b4eda;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: rgba(91, 78, 218, 0.08);
+    --sidebar-accent-foreground: #5b4eda;
+    --sidebar-border: rgba(91, 78, 218, 0.12);
+    --sidebar-ring: #5b4eda;
+  }
+
+  .dark {
+    /* ── Contamóvil Strict Brand Palette (Dark) ── */
+    --background: #16142a;
+    --foreground: #eeeaf8;
+
+    --card: #1e1c35;
+    --card-foreground: #eeeaf8;
+
+    --popover: #1e1c35;
+    --popover-foreground: #eeeaf8;
+
+    --primary: #5b4eda;
+    --primary-foreground: #ffffff;
+    --primary-hover: #4a3ec9;
+    --primary-light: #7c6ef5;
+
+    --secondary: #1e1c35;
+    --secondary-foreground: #eeeaf8;
+
+    --muted: #16142a;
+    --muted-foreground: #8880b8;
+
+    --accent: rgba(91, 78, 218, 0.15);
+    --accent-foreground: #5b4eda;
+
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+
+    --success: #10b981;
+    --success-foreground: #ffffff;
+
+    --border: rgba(255, 255, 255, 0.08);
+    --input: rgba(91, 78, 218, 0.2);
+    --ring: rgba(91, 78, 218, 0.15);
+
+    --sidebar-background: #16142a;
+    --sidebar-foreground: #eeeaf8;
+    --sidebar-primary: #5b4eda;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: rgba(91, 78, 218, 0.15);
+    --sidebar-accent-foreground: #5b4eda;
+    --sidebar-border: rgba(255, 255, 255, 0.05);
+    --sidebar-ring: #5b4eda;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 14px;
+    line-height: 1.6;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  /* Scrollbars finos de marca */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(91, 78, 218, 0.3);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(91, 78, 218, 0.5);
+  }
+}
