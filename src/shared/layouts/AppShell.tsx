@@ -11,7 +11,7 @@ interface AppShellProps {
 
 export function AppShell({ userEmail, children }: AppShellProps) {
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex h-screen overflow-hidden bg-background">
       {/* Sidebar desktop */}
       <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 border-r border-sidebar-border bg-sidebar">
         <div className="flex items-center justify-between px-5 py-5">
@@ -33,8 +33,8 @@ export function AppShell({ userEmail, children }: AppShellProps) {
       </aside>
 
       {/* Topbar móvil */}
-      <div className="flex flex-1 flex-col md:pl-60">
-        <header className="flex items-center justify-between border-b border-sidebar-border bg-sidebar px-4 py-3 md:hidden">
+      <div className="flex h-full min-w-0 flex-1 flex-col md:pl-60">
+        <header className="flex shrink-0 items-center justify-between border-b border-sidebar-border bg-sidebar px-4 py-3 md:hidden">
           <p className="text-lg font-bold text-primary">contamóvil</p>
           <div className="flex items-center gap-1">
             <ThemeToggle />
@@ -42,7 +42,10 @@ export function AppShell({ userEmail, children }: AppShellProps) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-8">{children}</main>
+        {/* Contenedor de scroll: el PageHeader queda sticky en su tope */}
+        <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8">
+          {children}
+        </main>
       </div>
     </div>
   )

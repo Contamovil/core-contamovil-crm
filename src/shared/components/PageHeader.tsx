@@ -23,7 +23,7 @@ interface PageHeaderContentProps {
 function PageHeaderRoot({ children, className = '' }: PageHeaderProps) {
   return (
     <header
-      className={`flex flex-col space-y-4 p-2 pb-6 bg-transparent border-b border-border mb-6 ${className}`}
+      className={`sticky top-0 z-20 flex flex-col space-y-4 p-2 pb-6 bg-background border-b border-border mb-6 ${className}`}
     >
       {children}
     </header>
