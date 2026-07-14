@@ -23,7 +23,7 @@ interface PageHeaderContentProps {
 function PageHeaderRoot({ children, className = '' }: PageHeaderProps) {
   return (
     <header
-      className={`flex shrink-0 flex-col space-y-4 border-b border-border bg-background px-4 py-4 md:px-8 md:py-5 ${className}`}
+      className={`flex shrink-0 flex-col space-y-3 border-b border-border bg-card px-4 py-4 shadow-[0_1px_3px_rgba(91,78,218,0.06)] md:px-8 ${className}`}
     >
       {children}
     </header>
@@ -33,8 +33,12 @@ function PageHeaderRoot({ children, className = '' }: PageHeaderProps) {
 function PageHeaderTitle({ children, className = '' }: PageHeaderTitleProps) {
   return (
     <h1
-      className={`text-xl md:text-2xl font-bold text-foreground ${className}`}
+      className={`flex items-center gap-2.5 text-xl font-bold tracking-tight text-foreground md:text-2xl ${className}`}
     >
+      <span
+        className="h-5 w-1 shrink-0 rounded-full bg-primary md:h-6"
+        aria-hidden
+      />
       {children}
     </h1>
   )
