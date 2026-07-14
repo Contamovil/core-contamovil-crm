@@ -54,12 +54,16 @@ export default async function ClientsPage({ searchParams }: ClientsPageProps) {
               method="get"
               className="mb-4 flex max-w-2xl shrink-0 flex-col gap-2 sm:flex-row"
             >
-              <Input
-                name="q"
-                defaultValue={q}
-                placeholder="Buscar por nombre, teléfono o documento..."
-                aria-label="Buscar clientes"
-              />
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  name="q"
+                  defaultValue={q}
+                  placeholder="Buscar por nombre, teléfono o documento..."
+                  aria-label="Buscar clientes"
+                  className="pl-9"
+                />
+              </div>
               <NativeSelect
                 name="tenant"
                 defaultValue={tenantId}
@@ -74,7 +78,7 @@ export default async function ClientsPage({ searchParams }: ClientsPageProps) {
                 ))}
               </NativeSelect>
               <Button type="submit" variant="outline">
-                <Search /> Buscar
+                Buscar
               </Button>
             </form>
 

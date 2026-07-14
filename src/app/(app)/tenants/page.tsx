@@ -36,14 +36,18 @@ export default async function TenantsPage({ searchParams }: TenantsPageProps) {
           </PageHeader.Actions>
         </PageHeader.Content>
         <form method="get" className="flex max-w-md gap-2">
-          <Input
-            name="q"
-            defaultValue={q}
-            placeholder="Buscar por nombre de tienda..."
-            aria-label="Buscar tenants"
-          />
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              name="q"
+              defaultValue={q}
+              placeholder="Buscar por nombre de tienda..."
+              aria-label="Buscar tenants"
+              className="pl-9"
+            />
+          </div>
           <Button type="submit" variant="outline">
-            <Search /> Buscar
+            Buscar
           </Button>
         </form>
       </PageHeader>

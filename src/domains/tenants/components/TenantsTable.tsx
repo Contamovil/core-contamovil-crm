@@ -113,6 +113,16 @@ function ConfirmForm({
   )
 }
 
+function getUserInitials(user: TenantUser): string {
+  const source = (user.full_name ?? user.email ?? '').trim()
+  if (!source) return '?'
+  const parts = source.split(/\s+/)
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase()
+  }
+  return source.slice(0, 2).toUpperCase()
+}
+
 function TenantUserRow({
   user,
   onEdit,
@@ -121,14 +131,21 @@ function TenantUserRow({
   onEdit: () => void
 }) {
   return (
-    <li className="flex items-center justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
-      <div className="min-w-0">
-        <p className="truncate text-base font-medium text-foreground">
-          {user.full_name ?? user.email ?? user.user_id}
-        </p>
-        {user.email && (
-          <p className="truncate text-sm text-muted-foreground">{user.email}</p>
-        )}
+    <li className="group flex items-center justify-between gap-4 px-4 py-2.5 transition-colors duration-150 hover:bg-accent">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">
+          {getUserInitials(user)}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-[13px] font-medium text-foreground">
+            {user.full_name ?? user.email ?? user.user_id}
+          </p>
+          {user.email && (
+            <p className="truncate text-sm text-muted-foreground">
+              {user.email}
+            </p>
+          )}
+        </div>
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
         {user.is_owner && <Badge variant="outline">Dueño</Badge>}
@@ -143,7 +160,7 @@ function TenantUserRow({
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-7 w-7 text-muted-foreground hover:text-primary"
           aria-label={`Editar ${user.full_name ?? user.email ?? 'usuario'}`}
           title="Editar usuario"
           onClick={onEdit}
@@ -164,33 +181,49 @@ function TenantUsersPanel({
   onAddUser: () => void
   onEditUser: (user: TenantUser) => void
 }) {
+  const hasUsers = tenant.users.length > 0
+
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <Users className="size-4 text-primary" />
-          Usuarios del tenant ({tenant.users.length})
+        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <Users className="size-3.5 text-primary" />
+          Usuarios del tenant
+          <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary/10 px-1 text-[10px] font-semibold text-primary">
+            {tenant.users.length}
+          </span>
         </p>
-        <Button variant="outline" size="sm" onClick={onAddUser}>
-          <UserPlus /> Agregar usuario
-        </Button>
+        {hasUsers && (
+          <Button variant="outline" size="sm" onClick={onAddUser}>
+            <UserPlus /> Agregar usuario
+          </Button>
+        )}
       </div>
 
-      {tenant.users.length === 0 ? (
-        <p className="py-2 text-sm text-muted-foreground">
-          Este tenant aún no tiene usuarios. Crea el primero con &quot;Agregar
-          usuario&quot;.
-        </p>
+      {hasUsers ? (
+        <div className="overflow-hidden rounded-[12px] border border-border bg-card shadow-card">
+          <ul className="max-h-[176px] divide-y divide-border overflow-y-auto">
+            {tenant.users.map((user) => (
+              <TenantUserRow
+                key={user.user_id}
+                user={user}
+                onEdit={() => onEditUser(user)}
+              />
+            ))}
+          </ul>
+        </div>
       ) : (
-        <ul className="max-h-[176px] divide-y divide-border overflow-y-auto pr-1">
-          {tenant.users.map((user) => (
-            <TenantUserRow
-              key={user.user_id}
-              user={user}
-              onEdit={() => onEditUser(user)}
-            />
-          ))}
-        </ul>
+        <div className="flex flex-col items-center gap-2.5 rounded-[12px] border border-dashed border-[rgba(91,78,218,0.35)] bg-card/60 px-4 py-6 text-center">
+          <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <UserPlus className="size-4" />
+          </span>
+          <p className="text-sm text-muted-foreground">
+            Este tenant aún no tiene usuarios
+          </p>
+          <Button variant="outline" size="sm" onClick={onAddUser}>
+            <UserPlus /> Agregar usuario
+          </Button>
+        </div>
       )}
     </div>
   )
