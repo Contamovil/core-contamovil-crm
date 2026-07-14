@@ -102,7 +102,7 @@ export function ClientsTable({
         containerClassName="h-full overflow-y-auto"
         className="border-separate border-spacing-0 [&_tbody_td]:border-b [&_tbody_td]:border-border [&_tbody_tr:last-child_td]:border-b-0"
       >
-        <TableHeader className="[&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:border-y [&_th]:border-border [&_th]:bg-card">
+        <TableHeader className="[&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:border-y [&_th]:border-border [&_th]:bg-muted">
           <TableRow>
             <TableHead>Nombre</TableHead>
             <TableHead>Teléfono</TableHead>
